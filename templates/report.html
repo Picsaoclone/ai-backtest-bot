@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Report - {{ job.client }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1> Báo Cáo Thẩm Định Chiến Thuật</h1>
+        <a href="/" class="btn btn-secondary">Quay lại</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">Thông tin chung</div>
+        <div class="card-body">
+            <p><strong>Khách hàng:</strong> {{ job.client }}</p>
+            <p><strong>File gốc:</strong> {{ job.strategy_name }}</p>
+            <p><strong>Ngày xử lý:</strong> {{ job.updated_at }}</p>
+        </div>
+    </div>
+
+    <h3>Kết Quả Backtest Đa Thị Trường</h3>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>File dữ liệu</th>
+                <th>Lợi nhuận ($)</th>
+                <th>Win Rate (%)</th>
+                <th>Số lệnh</th>
+                <th>Max Drawdown ($)</th>
+                <th>Tham số tối ưu</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for res in job.results.final_results %}
+            <tr>
+                <td>{{ res.file }}</td>
+                <td class="{{ 'text-success fw-bold' if res.profit > 0 else 'text-danger fw-bold' }}">
+                    ${{ res.profit }}
+                </td>
+                <td>{{ res.win_rate | round(1) }}%</td>
+                <td>{{ res.trades }}</td>
+                <td class="text-danger">${{ res.drawdown }}</td>
+                <td><small>{{ res.params }}</small></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% set rec = job.results.recommendation if job.results else None %}
+    {% if rec %}
+    {% set stats = rec.statistics or {} %}
+    {% set risk = rec.risk_details or {} %}
+    {% set warns = rec.warnings or [] %}
+    <div class="card mt-4">
+        <div class="card-header bg-success text-white">🏆 Khuyến nghị AI</div>
+        <div class="card-body">
+            <p class="mb-2">Bộ tham số đề xuất dựa trên các file backtest có lãi:</p>
+            <pre class="bg-light p-3 rounded">{{ rec.params }}</pre>
+
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Độ tin cậy:</strong> {{ rec.confidence }}%</div>
+                <div class="col-md-4"><strong>Mức rủi ro:</strong> {{ rec.risk_level }}</div>
+                <div class="col-md-4"><strong>File có lãi:</strong> {{ stats.get('profitable_files', 'N/A') }}/{{ stats.get('total_files', 'N/A') }}</div>
+            </div>
+
+            <ul class="mb-3">
+                <li>Tỷ lệ thành công: {{ stats.get('success_rate', 'N/A') }}%</li>
+                <li>Lợi nhuận trung bình: {{ stats.get('avg_profit', 'N/A') }}</li>
+                <li>Tổng lợi nhuận: {{ stats.get('total_profit', 'N/A') }}</li>
+                <li>Win rate trung bình: {{ stats.get('avg_win_rate', 'N/A') }}%</li>
+            </ul>
+
+            {% if risk %}
+            <div class="mb-3">
+                <strong>Rủi ro:</strong>
+                <ul class="mb-0">
+                    <li>Điểm rủi ro: {{ risk.get('risk_score', 'N/A') }}</li>
+                    <li>Drawdown trung bình: {{ risk.get('avg_drawdown', 'N/A') }}</li>
+                    <li>Max drawdown: {{ risk.get('max_drawdown', 'N/A') }}</li>
+                    <li>Chuỗi thua trung bình: {{ risk.get('avg_loss_streak', 'N/A') }}</li>
+                    <li>Tỷ lệ lợi nhuận/Drawdown: {{ risk.get('profit_dd_ratio', 'N/A') }}</li>
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if warns %}
+            <div class="alert alert-warning mb-0">
+                <strong>Cảnh báo:</strong>
+                <ul class="mb-0">
+                    {% for w in warns %}
+                    <li><span class="badge bg-danger me-1">{{ w.level }}</span> {{ w.message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="alert alert-warning mt-4">
+        <strong> Tuyên bố miễn trừ trách nhiệm:</strong> Kết quả backtest dựa trên dữ liệu lịch sử và logic được AI chuyển đổi. Hiệu suất quá khứ không đảm bảo kết quả tương lai.
+    </div>
+</div>
+</body>
+</html>

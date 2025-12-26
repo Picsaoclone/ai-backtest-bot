@@ -1,0 +1,8 @@
+flask
+pymongo
+pandas
+pandas-ta
+optuna
+google-generativeai
+tabulate
+dnspython

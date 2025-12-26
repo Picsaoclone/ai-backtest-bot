@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Strategy Auditor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta http-equiv="refresh" content="30"> </head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="text-primary mb-4"> Hệ Thống Thẩm Định Chiến Thuật AI</h2>
+    
+    <div class="card shadow mb-5">
+        <div class="card-body">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Tên Khách Hàng</label>
+                        <input type="text" name="client_name" class="form-control" required placeholder="VD: Mr. John">
+                    </div>
+                    <div class="col-md-3">
+                        <label>File MQ4 (Chiến thuật)</label>
+                        <input type="file" name="mq4_file" class="form-control" accept=".mq4" required>
+                    </div>
+                    <div class="col-md-4">
+    <label>Folder Dữ Liệu (Chọn cả thư mục)</label>
+    <input type="file" name="csv_folder" class="form-control" webkitdirectory directory multiple required>
+    <small class="text-muted">Hệ thống sẽ tự lọc lấy file .csv trong folder</small>
+</div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-success w-100"> Chạy Audit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h4>Lịch sử Audit</h4>
+    <table class="table table-hover bg-white rounded shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Thời gian</th>
+                <th>Khách hàng</th>
+                <th>Chiến thuật</th>
+                <th>Trạng thái</th>
+                <th>Logs/Tiến độ</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>{{ job.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ job.client }}</td>
+                <td>{{ job.strategy_name }}</td>
+                <td>
+                    {% if job.status == 'completed' %}
+                        <span class="badge bg-success">Hoàn thành</span>
+                    {% elif job.status == 'failed' %}
+                        <span class="badge bg-danger">Thất bại</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Đang chạy...</span>
+                        <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+                    {% endif %}
+                </td>
+                <td>{{ job.logs }}</td>
+                <td>
+                    {% if job.status == 'completed' %}
+                        <a href="/report/{{ job._id }}" class="btn btn-sm btn-primary">Xem Báo Cáo</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
