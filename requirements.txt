@@ -1,8 +1,13 @@
 flask
 pymongo
 pandas
-pandas-ta
-optuna
+pandas_ta @ git+https://github.com/twopirllc/pandas-ta.git@developmentoptuna
 google-generativeai
 tabulate
 dnspython
+flask_cors
+pandas_ta
+numpy
+gunicorn
+optuna
+plotly
