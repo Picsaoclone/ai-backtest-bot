@@ -1,7 +1,6 @@
 flask
 pymongo
 pandas
-pandas_ta @ git+https://github.com/twopirllc/pandas-ta.git@developmentoptuna
 google-generativeai
 tabulate
 dnspython
