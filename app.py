@@ -31,7 +31,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # --- QUAN TRỌNG: ĐIỀN API KEY VÀO ĐÂY ---
 # Bạn có thể lấy key từ: https://aistudio.google.com/app/apikey
-GOOGLE_API_KEY = "AIzaSyDVvWD55Gf8QBYxAXQILnxGM6-tQrTwZd8" 
+GOOGLE_API_KEY = "AIzaSyB-bPdppEtJfE3xyt_g7klTo5bPdwH8uGE" 
 
 # 2. KẾT NỐI DATABASE (MONGODB)
 try:
