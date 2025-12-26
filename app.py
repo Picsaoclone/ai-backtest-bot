@@ -36,7 +36,8 @@ GOOGLE_API_KEY = "AIzaSyDVvWD55Gf8QBYxAXQILnxGM6-tQrTwZd8"
 # 2. KẾT NỐI DATABASE (MONGODB)
 try:
     # Mặc định localhost:27017. Nếu dùng Docker hoặc Atlas thì đổi URI này.
-    client = MongoClient("mongodb+srv://pudathepanda2131_db_user:KrV970cUmSBD78p8@cluster0.4o1kt2u.mongodb.net/")
+    mongo_uri = os.environ.get('MONGO_URI', "mongodb+srv://pudathepanda2131_db_user:MAT_KHAU_MOI_CUA_BAN@cluster0.4o1kt2u.mongodb.net/")
+    client = MongoClient(mongo_uri)
     db = client['ai_trading_db']
     jobs_col = db['jobs']
     print("✅ Đã kết nối MongoDB thành công.")
